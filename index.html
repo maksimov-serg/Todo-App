@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <link rel="stylesheet" href="style.css" />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wg
+ht,FILL,GRAD@24,400,0,0"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css"
+    />
+  </head>
+  <body>
+    <div class="container">
+      <p id="day"></p>
+      <p id="date"></p>
+      <div class="searshWrapper">
+        <input type="search" id="search" placeholder="Поиск" />
+        <button class="searchBtn"><i class="bi bi-search"></i></button>
+      </div>
+      <div class="btnGroup">
+        <button><i class="bi bi-check2"></i>Все</button>
+        <button><i class="bi bi-check2"></i>Активные</button>
+        <button><i class="bi bi-check2"></i>Завершенные</button>
+      </div>
+      <h2 class="todo-title">Список дел</h2>
+      <div class="taskList"></div>
+      <button class="penBtn">
+        <img src="/assets/icons/icon.svg" alt="" />
+      </button>
+      <div class="formLayout">
+        <form class="note">
+          <div class="handle">
+            <img src="/assets/icons/Drag handle.svg" alt="" />
+          </div>
+          <p class="message"></p>
+          <input type="text" id="noteInfo" placeholder="Описание" />
+
+          <input type="text" id="noteData" placeholder="Дата" />
+          <div class="reminder">
+            <p>Напомнить мне</p>
+            <label class="switch">
+              <input type="checkbox" id="reminderToggle" />
+              <span class="slider">
+                <span class="knob-check">✓</span>
+              </span>
+            </label>
+          </div>
+          <div class="noteButtons">
+            <button type="submit" id="submit">Добавить</button>
+            <button type="button" id="reset">Отмена</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </body>
+  <script src="script.js"></script>
+</html>

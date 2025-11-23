@@ -1,0 +1,352 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+@import url("https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,300..800;1,300..800&display=swap");
+
+body {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  font-family: "Open Sans", sans-serif;
+  background-color: #d7d4da;
+}
+button {
+  cursor: pointer;
+}
+.container {
+  width: 100%;
+  max-width: 428px;
+  margin: 0 auto;
+  min-height: 100vh;
+  max-height: 100vh;
+  overflow-y: auto; /* ← если задач много — появится скролл */
+  display: flex;
+  flex-direction: column;
+  padding-left: 16px;
+  padding-right: 16px;
+  padding-top: 24px;
+  padding-bottom: 16px;
+  position: relative;
+  background-color: #ffffff;
+}
+#day {
+  font-size: 20px;
+  text-transform: capitalize;
+  margin-bottom: 4px;
+}
+#date {
+  font-size: 15px;
+  text-transform: capitalize;
+  margin-bottom: 16px;
+}
+.searshWrapper {
+  display: flex;
+  position: relative;
+}
+input {
+  width: 100%;
+  height: 48px;
+  border-radius: 16px;
+  border: none;
+  background-color: #1d1b2014;
+  padding-left: 16px;
+  margin-bottom: 16px;
+  font-size: 16px;
+  color: #49454f;
+}
+.searchBtn {
+  position: absolute;
+  right: 2px;
+  top: 38%;
+  transform: translateY(-50%);
+  padding: 13px;
+  border-top-right-radius: 16px;
+  border-bottom-right-radius: 16px;
+  border: none;
+  cursor: pointer;
+}
+.bi-search {
+  width: 17px;
+  height: 17px;
+}
+.bi-check2 {
+  width: 13px;
+  height: 10px;
+  margin-right: 5px;
+  display: none;
+}
+.btnGroup {
+  display: flex;
+  margin-bottom: 20px;
+}
+.btnGroup button {
+  width: 100%;
+  height: 40px;
+  font-size: 14px;
+  border: 1px solid #79747e;
+  background-color: inherit;
+  cursor: pointer;
+}
+.btnGroup button.active .bi-check2 {
+  display: inline-block;
+}
+.btnGroup button.active {
+  background-color: #e8def8;
+}
+.btnGroup button:first-child {
+  border-top-left-radius: 16px;
+  border-bottom-left-radius: 16px;
+}
+.btnGroup button:last-child {
+  border-top-right-radius: 16px;
+  border-bottom-right-radius: 16px;
+}
+.listItem {
+  display: flex;
+  align-items: center;
+  min-height: 62px;
+  background-color: #6750a40d;
+  margin-bottom: 12px;
+}
+.checkboxLabel {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  cursor: pointer;
+}
+
+/* Скрываем нативный чекбокс */
+.checkboxLabel input[type="checkbox"] {
+  position: absolute;
+  opacity: 0;
+  width: 0;
+  height: 0;
+  margin: 0;
+}
+/* Внешний квадрат (контейнер чекбокса) */
+.checkboxVisual {
+  width: 24px;
+  height: 24px;
+  border-radius: 4px;
+  border: 1px solid #49454f; /* цвет рамки в неактивном состоянии */
+  background-color: #ffffff;
+  position: relative;
+  box-sizing: border-box;
+  transition: background-color 0.2s, border-color 0.2s;
+}
+
+/* Галочка */
+.checkboxVisual::after {
+  content: "";
+  position: absolute;
+  width: 9px;
+  height: 12px;
+  border-right: 2px solid #21005d;
+  border-bottom: 2px solid #21005d;
+  transform: rotate(45deg);
+  left: 6px;
+  top: 2px;
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+
+.checkboxLabel input[type="checkbox"]:checked + .checkboxVisual {
+  background-color: #eaddff;
+  border-color: #6750a4;
+}
+
+/* Показываем галочку при checked */
+.checkboxLabel input[type="checkbox"]:checked + .checkboxVisual::after {
+  opacity: 1;
+}
+.checkboxWrapper {
+  display: flex;
+  align-items: center;
+  margin-right: 14px;
+  margin-left: 16px;
+}
+.itemText {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.formLayout {
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: #00000052;
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  display: none;
+}
+form {
+  background-color: #ffffff;
+  display: flex;
+  flex-direction: column;
+  padding-left: 16px;
+  padding-right: 16px;
+  padding-bottom: 16px;
+  border-top-left-radius: 20px;
+  border-top-right-radius: 20px;
+}
+.note input {
+  border-radius: 4px;
+  border: 1px solid #79747e;
+  background-color: #ffffff;
+}
+.handle {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 32px;
+  margin-top: 16px;
+}
+.noteButtons {
+  display: flex;
+  justify-content: end;
+  gap: 8px;
+}
+.noteButtons button {
+  border: none;
+  cursor: pointer;
+}
+.noteButtons button:first-child {
+  width: 113px;
+  height: 40px;
+  border-radius: 16px;
+  background-color: #6750a4;
+  color: #ffffff;
+}
+.noteButtons button:last-child {
+  width: 99px;
+  height: 40px;
+  border-radius: 16px;
+}
+.noteButtons button:last-child:active {
+  background-color: #6750a4;
+  color: #ffffff;
+}
+.reminder {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 44px;
+}
+.penBtn {
+  height: 56px;
+  width: 56px;
+  border: none;
+  border-radius: 16px;
+  background-color: #ebdef7;
+  position: absolute;
+  bottom: 16px;
+  right: 16px;
+}
+/* Показываем модальное окно (форму) */
+.formLayout.active {
+  display: flex;
+}
+
+/* Стиль завершённых задач */
+.listItem.completed .noteText {
+  text-decoration: line-through;
+  opacity: 0.6;
+}
+
+/* Сообщение под формой */
+.message {
+  margin-bottom: 8px;
+  font-size: 14px;
+}
+.taskList {
+  flex: 1;
+  overflow-y: auto; /* включаем вертикальный скролл */
+  padding-right: 8px; /* чтобы скролл не наезжал на текст */
+  margin-bottom: 60px;
+
+  /* скрытие полос прокрутки */
+  -ms-overflow-style: none; /* IE и старый Edge */
+  scrollbar-width: none; /* Firefox */
+}
+.taskList::-webkit-scrollbar {
+  display: none; /* Chrome, Safari, мобильные браузеры на WebKit/Blink */
+}
+.todo-title {
+  display: none;
+  font-size: 20px;
+  font-weight: 600;
+  margin-bottom: 16px;
+}
+
+.switch {
+  position: relative;
+  display: inline-block;
+  width: 54px;
+  height: 32px;
+}
+
+/* Скрываем checkbox */
+.switch input {
+  opacity: 0;
+  width: 0;
+  height: 0;
+  position: absolute;
+}
+
+/* Фон-пилюля */
+.slider {
+  position: absolute;
+  inset: 0;
+  background-color: #eaddff;
+  border-radius: 999px;
+  transition: 0.2s;
+}
+
+/* Кружок */
+.slider::before {
+  content: "";
+  position: absolute;
+  left: 4px;
+  top: 4px;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background-color: #ffffff;
+  transition: 0.2s;
+}
+
+/* Галочка внутри кружка */
+.knob-check {
+  position: absolute;
+  left: 8px;
+  top: 10px;
+  width: 12px;
+  height: 9px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  color: #6750a4;
+  pointer-events: none;
+  transition: 0.2s;
+}
+
+/* --- Состояние "включено" --- */
+.switch input:checked + .slider {
+  background-color: #6750a4;
+}
+
+.switch input:checked + .slider::before {
+  transform: translateX(24px);
+}
+
+.switch input:checked + .slider .knob-check {
+  transform: translateX(24px);
+}
